@@ -1,7 +1,6 @@
-
 package uk.ac.westminster.products_api;
 
-import org.springframework.beans.factory.annotation.Autowired;
+// Import Spring Boot annotations
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -10,13 +9,20 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+// Import List
 import java.util.List;
 
+// Tells Spring Boot this class handles API requests
 @RestController
 public class ProductController {
 
-    @Autowired
-    private ProductService productService;
+    // Store the ProductService object
+    private final ProductService productService;
+
+    // Constructor Injection
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     // Get all products
     @GetMapping("/products")
@@ -30,10 +36,10 @@ public class ProductController {
         return productService.getAllSummaries();
     }
 
-    // Get a product by ID
+    // Get one product using its ID
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.getProductById(id);
     }
 
     // Add a normal product
@@ -49,7 +55,7 @@ public class ProductController {
         return (DigitalProduct) productService.addProduct(product);
     }
 
-    // Delete a product by ID
+    // Delete a product using its ID
     @DeleteMapping("/products/{id}")
     public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
@@ -61,5 +67,4 @@ public class ProductController {
         return productService.findByName(name);
     }
 }
-
 
